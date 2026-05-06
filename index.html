@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Patch Studio - TikTok Link Quality Checker</title>
+  <meta name="description" content="Website untuk mengecek metadata dan kualitas stream video dari link TikTok.">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="workspace">
+    <section class="brand-panel">
+      <div class="panel-head small"><span class="online-dot"></span> WEB VERSION</div>
+
+      <div class="brand-hero">
+        <div class="brand-lockup">
+          <div class="brand-mark">P</div>
+          <div>
+            <div class="mini-label">CREATIVE MEDIA TOOLKIT</div>
+            <h1>Patch<br>Studio</h1>
+          </div>
+        </div>
+
+        <p class="lead">
+          Website khusus untuk mengecek <strong>link video TikTok</strong>.
+          Paste URL video, lalu sistem akan membaca identity, region, engagement,
+          dan kualitas stream source/mobile tanpa fitur upload file lokal.
+        </p>
+      </div>
+
+      <div class="feature-list">
+        <div class="feature-item">
+          <span class="feature-index">01</span>
+          <span>Validasi link TikTok otomatis sebelum proses dimulai.</span>
+        </div>
+        <div class="feature-item">
+          <span class="feature-index">02</span>
+          <span>Mengambil author, caption, region, tanggal, dan engagement.</span>
+        </div>
+        <div class="feature-item">
+          <span class="feature-index">03</span>
+          <span>Mengecek source quality dan mobile version langsung dari stream.</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="utility-panel">
+      <div class="utility-topbar">
+        <span class="utility-badge">60 FPS UTILITY</span>
+        <button id="clearBtn" class="ghost-btn" type="button" title="Clear">×</button>
+      </div>
+
+      <div class="title-block">
+        <h2>TikTok Link Calibration</h2>
+        <p>Masukkan link TikTok, bukan file video lokal.</p>
+      </div>
+
+      <div class="status-banner">
+        <div>
+          <span class="status-label">PATCH READY</span>
+          <strong id="statusHeadline">Link analyzer standby</strong>
+        </div>
+        <span id="statusBadge" class="pill">Only URL Mode</span>
+      </div>
+
+      <label class="link-dropzone" for="urlInput">
+        <div class="drop-icon">↗</div>
+        <div class="drop-copy">
+          <div class="drop-title">SELECT TIKTOK LINK</div>
+          <div class="drop-subtitle">Tempel link video TikTok yang ingin kamu cek.</div>
+          <textarea id="urlInput" rows="3" placeholder="https://www.tiktok.com/@username/video/... atau https://vt.tiktok.com/..." spellcheck="false"></textarea>
+        </div>
+      </label>
+
+      <div class="action-row">
+        <button id="analyzeBtn" class="primary-btn" type="button">Analyze Link</button>
+        <div id="status" class="inline-status">System standing by...</div>
+      </div>
+
+      <div class="mini-stats">
+        <article class="mini-card">
+          <span class="mini-title">ACCOUNT</span>
+          <strong id="miniAuthor">---</strong>
+        </article>
+        <article class="mini-card">
+          <span class="mini-title">REGION</span>
+          <strong id="miniRegion">---</strong>
+        </article>
+        <article class="mini-card">
+          <span class="mini-title">ENGAGEMENT</span>
+          <strong id="miniEngagement">---</strong>
+        </article>
+        <article class="mini-card">
+          <span class="mini-title">DATE</span>
+          <strong id="miniDate">---</strong>
+        </article>
+      </div>
+
+      <section class="result-grid">
+        <article class="info-panel visual-panel">
+          <div class="cover-frame" id="coverBox"></div>
+          <div class="visual-copy">
+            <div id="authorLine" class="author-line">@author</div>
+            <h3 id="titleLine">Paste link TikTok untuk membaca metadata dan kualitas stream.</h3>
+            <p id="urlLine" class="url-line">Waiting for URL input...</p>
+          </div>
+        </article>
+
+        <article class="info-panel">
+          <div class="section-chip violet">Identity &amp; Region</div>
+          <div class="detail-grid">
+            <div class="detail-card"><span>ID</span><strong id="authorId">-</strong></div>
+            <div class="detail-card"><span>Handle</span><strong id="authorHandle">-</strong></div>
+            <div class="detail-card"><span>Region</span><strong id="region">-</strong></div>
+            <div class="detail-card"><span>Date</span><strong id="date">-</strong></div>
+          </div>
+        </article>
+
+        <article class="info-panel">
+          <div class="section-chip cyan">Engagement</div>
+          <div class="rate-row">
+            <span>Rate</span>
+            <strong id="engagementRate">-</strong>
+          </div>
+          <div class="detail-grid">
+            <div class="detail-card"><span>Views</span><strong id="views">-</strong></div>
+            <div class="detail-card"><span>Likes</span><strong id="likes">-</strong></div>
+            <div class="detail-card"><span>Comments</span><strong id="comments">-</strong></div>
+            <div class="detail-card"><span>Shares</span><strong id="shares">-</strong></div>
+          </div>
+        </article>
+
+        <article class="info-panel">
+          <div class="section-chip blue">Source Quality</div>
+          <div class="detail-grid two-up">
+            <div class="detail-card emphasis"><span>Quality</span><strong id="sourceQuality">---</strong></div>
+            <div class="detail-card emphasis"><span>FPS</span><strong id="sourceFps">---</strong></div>
+            <div class="detail-card"><span>Res</span><strong id="sourceRes">---</strong></div>
+            <div class="detail-card"><span>Size</span><strong id="sourceSize">---</strong></div>
+          </div>
+        </article>
+
+        <article class="info-panel">
+          <div class="section-chip green">Mobile Version</div>
+          <div class="detail-grid two-up">
+            <div class="detail-card emphasis"><span>Quality</span><strong id="mobileQuality">---</strong></div>
+            <div class="detail-card emphasis"><span>FPS</span><strong id="mobileFps">---</strong></div>
+            <div class="detail-card"><span>Res</span><strong id="mobileRes">---</strong></div>
+            <div class="detail-card"><span>Size</span><strong id="mobileSize">---</strong></div>
+          </div>
+        </article>
+      </section>
+
+      <section class="terminal-panel">
+        <div class="terminal-head">
+          <span>Activity Log</span>
+          <div class="terminal-dots"><i></i><i></i><i></i></div>
+        </div>
+        <div id="activityLog" class="terminal-body">
+          <div>&gt; System standing by...</div>
+          <div>&gt; Awaiting TikTok link protocol...</div>
+        </div>
+      </section>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
